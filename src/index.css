@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@1,400..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  
+  --color-primary: #1D4ED8; /* Deeper blue */
+  --color-primary-light: #60A5FA;
+  --color-accent: #F59E0B; /* Warm Amber */
+  --color-text-dark: #0F172A;
+  --color-text-muted: #64748B;
+  --color-bg-ivory: #FCFCFA;
+  --color-border-soft: rgba(15, 23, 42, 0.08);
+  
+  --shadow-premium: 0 20px 50px -12px rgba(15, 23, 42, 0.12);
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased text-text-dark bg-bg-ivory selection:bg-primary/20 selection:text-primary;
+  }
+  
+  h1, h2, h3 {
+    @apply tracking-tight font-bold;
+  }
+}
+
+@layer components {
+  .btn-premium {
+    @apply relative inline-flex items-center justify-center px-8 py-4 bg-primary text-white font-bold rounded-2xl transition-all duration-500 overflow-hidden shadow-premium hover:shadow-primary/20 hover:-translate-y-1 active:scale-95;
+  }
+  
+  .btn-premium::after {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full transition-transform duration-1000;
+  }
+  
+  .btn-premium:hover::after {
+    @apply translate-x-full;
+  }
+  
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-xl border border-white/50 shadow-premium rounded-[2.5rem];
+  }
+
+  .section-container {
+    @apply max-w-7xl mx-auto px-6 md:px-10;
+  }
+}
+
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-br from-text-dark via-primary to-primary-light;
+}
+
+.floating-accent {
+  @apply absolute rounded-full blur-[100px] opacity-20 pointer-events-none;
+}
